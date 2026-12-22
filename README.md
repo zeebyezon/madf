@@ -1,4 +1,4 @@
-# Madf: application data storage format
+# MADF: Minimalist Application Data Format
 
 Madf is a human-readable text format and a C++20 library for reading and writing it on Windows, macOS and Linux. The library has no external runtime dependencies and is distributed under the [MIT license](LICENSE).
 
