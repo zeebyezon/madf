@@ -1,33 +1,8 @@
 # MADF: Minimalist Application Data Format
 
-Madf is a human-readable text format and a C++20 library for reading and writing it on Windows, macOS and Linux. The library has no external runtime dependencies and is distributed under the [MIT license](LICENSE).
-
-## Build and test
-
-Use CMake 3.24 or newer and a C++20 compiler:
-
-```sh
-cmake -S . -B build
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
-```
-
-By default, the standalone build fetches Catch2 for the tests. Configure with `-DMADF_BUILD_TESTS=OFF` to build only the library without fetching Catch2.
-
-## Use in a CMake project
-
-Add a checkout of Madf to your build with `add_subdirectory` or `FetchContent` pinned to a Git revision, then link the `Madf` target:
-
-```cmake
-target_link_libraries(my_target PRIVATE Madf)
-```
-
-Tests are off by default when Madf is added as a dependency. Include [`MadfParser.h`](MadfParser.h) to read a tree of blocks and properties, [`MadfSerializer.h`](MadfSerializer.h) to write a tree, or [`MadfWriter.h`](MadfWriter.h) to write directly to a stream.
+MADF is a small, human-readable text format for application data. This specification describes only the lexical grammar. Applications are free to add rules and stronger typing.
 
 ## Why another format?
-
-Madf is a small, human-readable text format for application data.
-This specification describes only a lexical grammar. Applications are free to add rules and stronger typing.
 
 Design goals:
 
@@ -293,3 +268,7 @@ First element
 Second element
 :
 ```
+
+## Implementations
+
+- [C++](impl/cpp/README.md)
